@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>¿Te quieres casar conmigo?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background: #ffe4ec;
+    }
+
+    h1 {
+      text-align: center;
+      color: #d4145a;
+    }
+
+    .botones {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      height: 200px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #btnSi {
+      background: #28a745;
+      color: white;
+      font-size: 40px;
+    }
+
+    #btnNo {
+      position: absolute;
+      background: #dc3545;
+      color: white;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      transition: left 0.2s, top 0.2s;
+    }
+
+    /*Final Screen*/
+    #pantallaFinal {
+      position: fixed;
+      inset: 0;
+      background: #ffe4ec;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 10;
+    }
+
+    #pantallaFinal button {
+      font-size: 40px;
+      padding: 25px 60px;
+    }
+
+    #mensajeError {
+      margin-top: 15px;
+      color: #dc3545;
+      font-weight: bold;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Amor, ¿te quieres casar conmigo? 💍</h1>
+
+  <div class="botones" id="contenedor">
+    <button id="btnSi">Sí 💖</button>
+    <button id="btnNo">No 😈</button>
+  </div>
+
+  <div id="mensajeError"></div>
+
+  <!-- Final Screen -->
+  <div id="pantallaFinal">
+    <h1>Respuesta correcta 🥰</h1>
+    <button id="btnSiGrande">SÍ, ACEPTÓ 💍</button>
+  </div>
+
+  <script>
+    const btnNo = document.getElementById('btnNo');
+    const btnSi = document.getElementById('btnSi');
+    const contenedor = document.getElementById('contenedor');
+    const mensajeError = document.getElementById('mensajeError');
+    const pantallaFinal = document.getElementById('pantallaFinal');
+    const btnSiGrande = document.getElementById('btnSiGrande');
+
+    // Move the NO button when the mouse enters it
+    btnNo.addEventListener('mouseenter', () => {
+      const rectCont = contenedor.getBoundingClientRect();
+      const btnWidth = btnNo.offsetWidth;
+      const btnHeight = btnNo.offsetHeight;
+
+      const maxX = rectCont.width - btnWidth;
+      const maxY = rectCont.height - btnHeight;
+
+      const newLeft = Math.random() * maxX;
+      const newTop = Math.random() * maxY;
+
+      btnNo.style.left = newLeft + 'px';
+      btnNo.style.top = newTop + 'px';
+    });
+
+    // Show error message when clicking NO
+    btnNo.addEventListener('click', () => {
+      mensajeError.textContent = "Respuesta incorrecta 😜 No vas a evitar que nos casemos.";
+    });
+
+    // Show final screen when clicking Si
+    btnSi.addEventListener('click', () => {
+      pantallaFinal.style.display = 'flex';
+
+      // Add a message below the big button
+      const mensajeFinal = document.createElement('p');
+      mensajeFinal.style.marginTop = '20px';
+      mensajeFinal.style.fontSize = '20px';
+      mensajeFinal.style.textAlign = 'center';
+      mensajeFinal.textContent =
+        'Gracias por aceptar, prometo amarte, cuidarte, mantenerte y comprarte Yaroa, por siempre.';
+
+      pantallaFinal.appendChild(mensajeFinal);
+    });
+
+    // Big button when clicking the big Si
+    btnSiGrande.addEventListener('click', () => {
+      alert("Te amo, futura esposa 💕");
+    });
+  </script>
+</body>
+</html>
